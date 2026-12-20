@@ -1,0 +1,39 @@
+{
+  "schema": "prototypowanie.pay-channels/v1",
+  "channel_id": "pay-lockerless-com",
+  "domain": "pay.lockerless.com",
+  "parent_domain": "lockerless.com",
+  "source_repository": "lockerless/pay-lockerless-com",
+  "billing_model": [
+    "payment",
+    "subscription"
+  ],
+  "gateway": {
+    "mode": "geo-routed-upstream",
+    "router_api_url": "https://api.prototypowanie.pl",
+    "default_entity": "prototypowanie.pl",
+    "hmac_headers": [
+      "X-Channel-Id",
+      "X-Router-Timestamp",
+      "X-Router-Signature"
+    ]
+  },
+  "plans": [
+    {
+      "id": "lockerless-key",
+      "name": "Lockerless Key (Physical / USB)",
+      "mode": "payment",
+      "interval": "one_time",
+      "net_minor": 9900,
+      "currency": "PLN"
+    },
+    {
+      "id": "vault-team",
+      "name": "Lockerless Vault Team",
+      "mode": "subscription",
+      "interval": "month",
+      "net_minor": 14900,
+      "currency": "PLN"
+    }
+  ]
+}
