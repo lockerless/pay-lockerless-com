@@ -1,7 +1,9 @@
 # Katalog błędów `lockerless/pay-lockerless-com`
 
-| Kod HTTP | Znaczenie | Działanie |
-| --- | --- | --- |
-| `401` Auth | Niezalogowany dostęp do kanału `pay.lockerless.com` | Zaloguj się przez `/api.php?op=auth/login` (PersonAuth) |
-| `403` CSRF | Brak nagłówka `X-Pay-Channel: 1` lub niezgodny `X-CSRF` | Odśwież sesję kanału |
-| `502` Router | Router `api.prototypowanie.pl` niedostępny lub brak sekretu HMAC | Kanał działa w lokalnym trybie fallback geo-routingu; sprawdź `channel_secret` |
+Maszynowo weryfikowany katalog błędów zgodny ze standardem `wellmanifest/logs`: [`catalog.v1.json`](catalog.v1.json).
+
+| Kod błędu | HTTP | Znaczenie | Runbook |
+| --- | --- | --- | --- |
+| `PAYLOCKERLESS-AUTH-REQUIRED` | `401` Auth | Niezalogowany dostęp do kanału `pay.lockerless.com` | [PAYLOCKERLESS-AUTH-REQUIRED](runbooks/PAYLOCKERLESS-AUTH-REQUIRED.md) |
+| `PAYLOCKERLESS-CSRF-INVALID` | `403` CSRF | Brak nagłówka `X-Pay-Channel: 1` lub niezgodny `X-CSRF` | [PAYLOCKERLESS-CSRF-INVALID](runbooks/PAYLOCKERLESS-CSRF-INVALID.md) |
+| `PAYLOCKERLESS-ROUTER-UNAVAILABLE` | `502` Router | Router `api.prototypowanie.pl` niedostępny lub brak sekretu HMAC | [PAYLOCKERLESS-ROUTER-UNAVAILABLE](runbooks/PAYLOCKERLESS-ROUTER-UNAVAILABLE.md) |
